@@ -18,6 +18,12 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Tutoring appointment data entity
+ * 
+ * @author edu.remad
+ * @since 2025
+ */
 @Entity
 @Table(name = "tutoring_appointment_entity")
 @NoArgsConstructor
@@ -67,7 +73,7 @@ public class TutoringAppointmentEntity {
 	/**
 	 * when done it is {@code true}
 	 */
-	private boolean isAccomplished;
+	private boolean accomplished;
 
 	/**
 	 * tutoring appointment's creation date
