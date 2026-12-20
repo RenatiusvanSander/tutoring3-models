@@ -33,7 +33,7 @@ public class ServiceContractEntity {
 	/**
 	 * Constructor
 	 * 
-	 * @param serviceContract {@link serviceContract}
+	 * @param serviceContract {@link ServiceContractEntity}
 	 */
 	public ServiceContractEntity(ServiceContractDto serviceContract) {
 		setServiceContractNo(serviceContract.getServiceContractNo());

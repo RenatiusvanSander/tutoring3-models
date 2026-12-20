@@ -32,7 +32,8 @@ public class ReminderEmailDto {
 	 */
 	private String tutoringAppointmentEndDateTime;
 	
-	private long serviceContractId;
+	
+	private ReminderEmailServiceContractDto ServiceContract;
 	
 	/**
 	 * when done it is {@code true}
@@ -50,7 +51,7 @@ public class ReminderEmailDto {
 		setTutoringAppointmentDate(tutoringAppointment.getTutoringAppointmentDate().format(DateTimeFormatter.ISO_DATE_TIME));
 		setTutoringAppointmentStartDateTime(tutoringAppointment.getTutoringAppointmentStartDateTime().format(DateTimeFormatter.ISO_DATE_TIME));
 		setTutoringAppointmentEndDateTime(tutoringAppointment.getTutoringAppointmentEndDateTime().format(DateTimeFormatter.ISO_DATE_TIME));
-		setServiceContractId(tutoringAppointment.getServiceContractId().getServiceContractNo());
+		setServiceContract(new ReminderEmailServiceContractDto(tutoringAppointment.getServiceContractId()));
 		setAccomplished(tutoringAppointment.isAccomplished());
 	}
 
@@ -94,19 +95,19 @@ public class ReminderEmailDto {
 		this.tutoringAppointmentEndDateTime = tutoringAppointmentEndDateTime;
 	}
 
-	public long getServiceContractId() {
-		return serviceContractId;
-	}
-
-	public void setServiceContractId(long serviceContractId) {
-		this.serviceContractId = serviceContractId;
-	}
-
 	public boolean isAccomplished() {
 		return accomplished;
 	}
 
 	public void setAccomplished(boolean accomplished) {
 		this.accomplished = accomplished;
+	}
+
+	public ReminderEmailServiceContractDto getServiceContract() {
+		return ServiceContract;
+	}
+
+	public void setServiceContract(ReminderEmailServiceContractDto serviceContract) {
+		ServiceContract = serviceContract;
 	}
 }
