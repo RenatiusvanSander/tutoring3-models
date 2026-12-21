@@ -1,5 +1,7 @@
 package edu.remad.tutoring3.dto.reminderemail;
 
+import java.util.Objects;
+
 import edu.remad.tutoring3.persistence.models.ServiceContractEntity;
 
 public class ReminderEmailServiceContractDto {
@@ -52,6 +54,24 @@ public class ReminderEmailServiceContractDto {
 
 	public void setServiceContractDescription(String serviceContractDescription) {
 		this.serviceContractDescription = serviceContractDescription;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(serviceContractDescription, serviceContractName, serviceContractNo);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj instanceof ReminderEmailServiceContractDto)
+			return false;
+		ReminderEmailServiceContractDto other = (ReminderEmailServiceContractDto) obj;
+		
+		return Objects.equals(serviceContractDescription, other.serviceContractDescription)
+				&& Objects.equals(serviceContractName, other.serviceContractName)
+				&& serviceContractNo == other.serviceContractNo;
 	}
 
 }
