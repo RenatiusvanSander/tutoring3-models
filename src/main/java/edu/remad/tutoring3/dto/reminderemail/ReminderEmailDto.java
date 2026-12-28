@@ -1,6 +1,6 @@
 package edu.remad.tutoring3.dto.reminderemail;
 
-import java.time.format.DateTimeFormatter;
+import java.time.LocalDateTime;
 import java.util.Objects;
 
 import edu.remad.tutoring3.dto.TutoringAppointmentDto;
@@ -21,17 +21,17 @@ public class ReminderEmailDto {
 	/**
 	 * date of tutoring appointment
 	 */
-	private String tutoringAppointmentDate;
+	private LocalDateTime tutoringAppointmentDate;
 
 	/**
 	 * tutoring appointment's time as start date time
 	 */
-	private String tutoringAppointmentStartDateTime;
+	private LocalDateTime tutoringAppointmentStartDateTime;
 
 	/**
 	 * tutoring appointment's time as end date time
 	 */
-	private String tutoringAppointmentEndDateTime;
+	private LocalDateTime tutoringAppointmentEndDateTime;
 	
 	
 	private ReminderEmailServiceContractDto ServiceContract;
@@ -49,9 +49,9 @@ public class ReminderEmailDto {
 	public ReminderEmailDto (TutoringAppointmentEntity tutoringAppointment) {
 		setTutoringAppointmentNo(tutoringAppointment.getTutoringAppointmentNo());
 		setReminderEmailUser(new ReminderEmailUserDto(tutoringAppointment.getTutoringAppointmentUser()));
-		setTutoringAppointmentDate(tutoringAppointment.getTutoringAppointmentDate().format(DateTimeFormatter.ISO_DATE_TIME));
-		setTutoringAppointmentStartDateTime(tutoringAppointment.getTutoringAppointmentStartDateTime().format(DateTimeFormatter.ISO_DATE_TIME));
-		setTutoringAppointmentEndDateTime(tutoringAppointment.getTutoringAppointmentEndDateTime().format(DateTimeFormatter.ISO_DATE_TIME));
+		setTutoringAppointmentDate(tutoringAppointment.getTutoringAppointmentDate());
+		setTutoringAppointmentStartDateTime(tutoringAppointment.getTutoringAppointmentStartDateTime());
+		setTutoringAppointmentEndDateTime(tutoringAppointment.getTutoringAppointmentEndDateTime());
 		setServiceContract(new ReminderEmailServiceContractDto(tutoringAppointment.getServiceContractId()));
 		setAccomplished(tutoringAppointment.isAccomplished());
 	}
@@ -72,27 +72,27 @@ public class ReminderEmailDto {
 		this.reminderEmailUser = reminderEmailUser;
 	}
 
-	public String getTutoringAppointmentDate() {
+	public LocalDateTime getTutoringAppointmentDate() {
 		return tutoringAppointmentDate;
 	}
 
-	public void setTutoringAppointmentDate(String tutoringAppointmentDate) {
+	public void setTutoringAppointmentDate(LocalDateTime tutoringAppointmentDate) {
 		this.tutoringAppointmentDate = tutoringAppointmentDate;
 	}
 
-	public String getTutoringAppointmentStartDateTime() {
+	public LocalDateTime getTutoringAppointmentStartDateTime() {
 		return tutoringAppointmentStartDateTime;
 	}
 
-	public void setTutoringAppointmentStartDateTime(String tutoringAppointmentStartDateTime) {
+	public void setTutoringAppointmentStartDateTime(LocalDateTime tutoringAppointmentStartDateTime) {
 		this.tutoringAppointmentStartDateTime = tutoringAppointmentStartDateTime;
 	}
 
-	public String getTutoringAppointmentEndDateTime() {
+	public LocalDateTime getTutoringAppointmentEndDateTime() {
 		return tutoringAppointmentEndDateTime;
 	}
 
-	public void setTutoringAppointmentEndDateTime(String tutoringAppointmentEndDateTime) {
+	public void setTutoringAppointmentEndDateTime(LocalDateTime tutoringAppointmentEndDateTime) {
 		this.tutoringAppointmentEndDateTime = tutoringAppointmentEndDateTime;
 	}
 
